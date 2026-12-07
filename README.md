@@ -250,6 +250,33 @@ preview на копии → атомарный commit
 </p>
 
 ---
+## Портреты персонажей
+
+В игре есть отдельный runtime-слой портретов: пять стартовых лиц,
+особые роли и семейные архетипы. Они выбираются по роли и полу, а не по
+случайному имени.
+
+<p align="center">
+  <img src="portraits/start/alrik_serf.webp" width="18%" alt="Старт: alrik_serf">
+  <img src="portraits/start/hugh_smith.webp" width="18%" alt="Старт: hugh_smith">
+  <img src="portraits/start/william_merchant.webp" width="18%" alt="Старт: william_merchant">
+  <img src="portraits/start/thomas_clerk.webp" width="18%" alt="Старт: thomas_clerk">
+  <img src="portraits/start/rob_outlaw.webp" width="18%" alt="Старт: rob_outlaw">
+</p>
+<p align="center"><sub>Пять стартов: Алярик, Хью, Уильям, Томас и Роб.</sub></p>
+
+<p align="center">
+  <img src="portraits/specific/miller.webp" width="15%" alt="Портрет: miller">
+  <img src="portraits/specific/smith.webp" width="15%" alt="Портрет: smith">
+  <img src="portraits/specific/sheriff.webp" width="15%" alt="Портрет: sheriff">
+  <img src="portraits/specific/lord.webp" width="15%" alt="Портрет: lord">
+  <img src="portraits/specific/priest.webp" width="15%" alt="Портрет: priest">
+  <img src="portraits/specific/king.webp" width="15%" alt="Портрет: king">
+</p>
+<p align="center"><sub>Портреты конкретных ролей: мельник, кузнец, шериф, лорд, священник и король.</sub></p>
+
+---
+
 ## Масштаб проекта
 
 | Показатель | Сейчас |
