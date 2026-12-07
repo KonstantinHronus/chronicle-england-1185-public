@@ -720,6 +720,7 @@ docs/prompt_audit_2026-12-07.md.
 - docs/design_vision.md — долгосрочное видение;
 - docs/CHANGELOG.md — журнал версий;
 - docs/PROJECT_MATRIX.md — матрица проекта;
+- docs/combat_system_bible_2026-12-07.md — полная библия боевой системы (20 054 строки);
 - docs/mechanics_full_graph.html —
   полный граф механик;
 - docs/mechanics_full_audit.md — полный
