@@ -231,22 +231,21 @@ preview на копии → атомарный commit
 
 ## Художественные ассеты
 
-В публичной витрине — только утверждённые кадры из работающей игры.
-Это не контактные листы с непринятыми кандидатами, а уже используемые
-сцены.
+В этом разделе — реальные runtime-ассеты из `app/static/art/scenes`,
+закреплённые в approved-таблице сцен. Это не контактные листы с
+непринятыми кандидатами и не скриншоты старых версий.
 
 <p align="center">
-  <img src="screenshots/winter_yard_ingame_2.99.170.png" width="94%" alt="Зимний двор Эшторпа: кузнец, мельник и жители">
+  <img src="art/bakehouse.webp" width="47%" alt="Пекарня">
+  <img src="art/brewery.webp" width="47%" alt="Пивоварня">
 </p>
 <p align="center">
-  <sub>Двор Эшторпа: реальная сцена с NPC, расписанием и зимним светом.</sub>
-</p>
-
-<p align="center">
-  <img src="screenshots/mill_ingame_desktop_2.99.166.png" width="74%" alt="Мельница Эшторпа в игровом интерфейсе">
+  <img src="art/carpenter.webp" width="47%" alt="Плотницкая">
+  <img src="art/weaver.webp" width="47%" alt="Ткацкая">
 </p>
 <p align="center">
-  <sub>Мельница: используемая сцена, а не непринятый ассет из подборки.</sub>
+  <img src="art/port.webp" width="47%" alt="Порт">
+  <img src="art/city.webp" width="47%" alt="Город">
 </p>
 
 ---
