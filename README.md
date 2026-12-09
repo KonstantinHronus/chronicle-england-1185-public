@@ -20,7 +20,7 @@
   справа — мир, календарь и события; внизу — действие и проверяемые ходы.</sub>
 </p>
 
-**Текущая версия:** `2.99.625` · **тестов:** `4041` · **матрица:** без
+**Текущая версия:** `2.99.626` · **тестов:** `4045` · **матрица:** без
 unassigned · **механик:** `125` · **модулей:** `398` · **tools:** `178` ·
 **маршрутов:** `118`.
 
@@ -292,7 +292,7 @@ preview на копии → атомарный commit
 | HTTP-маршрутов | **118** |
 | Direct actions | **21** |
 | Test-файлов | **454** |
-| Собрано тестов | **4041** |
+| Собрано тестов | **4045** |
 | Локаций | **38** |
 | Текущих стартовых профилей | **6** |
 | Регионов Англии | **65** |
@@ -1909,4 +1909,4 @@ Headless/startup-материализация строит тот же
 | `world` | **Карта** (`interface.map`) | Схематичная карта и геослой. | 0 / 3 |
 | `world` | **Макромир** (`world.macro`) | Погода, демография, производство, цены, технологии. | 0 / 1 |
 | `world` | **Технологии** (`world.tech`) | TFP, ВВП, диффузия технологий. | 0 / 1 |
-| `world` | **Холодные поселения** (`world.cold_settlements`) | SQLite cold settlement store: 38 towns, 30,419 households, 122,542 persons seeded from town plans; stable IDs and verification. | 0 / 0 |
+| `world` | **Холодные поселения** (`world.cold_settlements`) | SQLite cold settlement store seeded from 38 town plans; bounded hot load and flush behind CHRONICLE_COLD_SETTLEMENTS. | 0 / 0 |
