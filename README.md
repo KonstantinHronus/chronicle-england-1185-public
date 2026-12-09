@@ -1776,20 +1776,133 @@ Headless/startup-материализация строит тот же
 
 ## Приложение B. Реестр механик
 
-Полный актуальный реестр генерируется из `docs/project_matrix_spec.json`
-в `PROJECT_MATRIX.md`; в публичной витрине он не дублируется. Там же — домены,
-модули, tool-схемы, маршруты, state-поля и проблемы.
+Компактный реестр всех механик из `docs/project_matrix.json`.
+Подробные модули, tools и маршруты — в полном графе.
 
-Короткая сверка текущего состояния:
+Всего: **123 механики**.
 
-```text
-123 механики
-394 модуля
-178 tool-схем
-118 HTTP-маршрутов
-452 test-файла
-4028 pytest-кейсов
-```
-
-Граф связей: mechanics_full_graph.html.  
-Аудит доступа: mechanics_access_audit_2026-12-07.md.
+| Домен | Механика | Кратко | tools / routes |
+|---|---|---|---:|
+| `core` | **LLM и инструменты** (`core.llm`) | Провайдер, промпт, срез, policy, schema, preview/commit. | 0 / 1 |
+| `core` | **Админские инструменты** (`core.admin`) | Debug-инструменты, которые не доступны модели. | 0 / 0 |
+| `core` | **Атомарный commit** (`core.atomic_commit`) | state и world_state сохраняются только вместе. | 0 / 1 |
+| `core` | **Внешние потоки** (`core.external_flows`) | Приданое, продажа зерна и другие внешние приходы в журнале. | 0 / 1 |
+| `core` | **Живой ход** (`core.turn`) | Preview, инструменты, elapsed, домены, commit, аудит. | 2 / 1 |
+| `core` | **Живые инварианты** (`core.live_invariants`) | Негативные значения, предприятия, NPC, семьи, деньги. | 0 / 1 |
+| `core` | **Материализация фокуса** (`core.focus_materialization`) | Счета манориальных домохозяйств и обратимая дематериализация. | 0 / 0 |
+| `core` | **Планировщик и фокус** (`core.sim_scheduler`) | last_simulated_at, событийная очередь, promotion/demotion. | 0 / 0 |
+| `core` | **Проекция для LLM** (`core.focus_projection`) | Только игрок, дом, манор, nearby NPC и память. | 0 / 0 |
+| `core` | **События календаря** (`core.sim_events`) | Суд, рента и урожай в фокусной очереди. | 0 / 0 |
+| `core` | **Сохранения и история** (`core.persistence`) | State, world, snapshots, history, migrations. | 0 / 1 |
+| `core` | **Уровни и разрешения** (`core.sim_contracts`) | L0–L6, R0–R4, узлы и фокус-пузырь. | 0 / 0 |
+| `core` | **Фокус и фоновый догон** (`core.sim_focus`) | promotion/demotion, state.sim_focus и background catch-up. | 0 / 0 |
+| `economy` | **100-недельный shadow soak** (`economy.soak`) | 100-недельный shadow/live soak, 10-летний annual soak и annual soak+rollback с exact restore live regions/markets; no negative stock и audit. | 0 / 0 |
+| `economy` | **Animal product demand links D** (`economy.animal_products`) | Wool→cloth, milk→cheese, hide→leather, meat→pork proxy; annual demand and deficits. | 0 / 0 |
+| `economy` | **Conservation audit C-03** (`economy.conservation_audit`) | Composes grain, regional, recipe and capacity checks; warnings for unresolved stock/trade gaps. | 0 / 0 |
+| `economy` | **County demography и рабочая сила** (`economy.demography`) | 39 графств: город/село, когорты, возраст/пол, рабочая сила, worker-days, birth/death, food coverage из grain stock, route-neighbours, планирование/применение миграции и месячный settlement; без live-мутации. | 0 / 0 |
+| `economy` | **County LP-матрица размещения культур** (`economy.county_lp`) | 39 county crop LP: arable/crop caps, labour 25% worker-days, seed budget из текущего harvest, duals и audit. | 0 / 0 |
+| `economy` | **Estate LP G/E** (`economy.estate_lp`) | Demesne allocation among rye/oats/beans/peas/lease with land, labour, seed, draft constraints and duals. | 0 / 0 |
+| `economy` | **Explicit live economy bootstrap H** (`economy.live_bootstrap`) | Debug-only explicit creation of live regions/markets from shadow proposal; never overwrites owners. | 0 / 1 |
+| `economy` | **Input-output связи рецептов C-02** (`economy.input_output`) | 29 рецептов, 51 связь input→output, commodity/unit validation, cycle detection, upstream expansion. | 0 / 0 |
+| `economy` | **LP duals и план против рынка G** (`economy.planning_duals`) | County duals → rent/wage/draft/seed signals; plan-vs-market gaps; priority crisis allocation with conservation. | 0 / 0 |
+| `economy` | **Market stock settlement D** (`economy.market_balance`) | Supply/demand/cap/overflow settlement for live dynamic markets; conservation and unmet demand. | 0 / 0 |
+| `economy` | **Min-cost transport LP G** (`economy.transport_lp`) | Min-cost max-flow over explicit routes; capacities, costs, unmet demand, conservation. | 0 / 0 |
+| `economy` | **Payroll институций** (`economy.institution_payroll`) | Месячное жалованье гарнизона, школы и госпиталя из кассы, arrears и мораль. | 0 / 0 |
+| `economy` | **Shadow bridge экономики** (`economy.bridge`) | Shadow/live bridge grain+wool/milk/hide/beef/manure, seed reserve floor и сезонный seed draw в sowing months. | 0 / 0 |
+| `economy` | **UI-панель наблюдаемых экономических сигналов** (`economy.ui`) | Read-only panel: modal browser acceptance, totals, seed, price/debt/food/feed signals, market price feed; no formulas. | 0 / 0 |
+| `economy` | **Аграрная capacité: труд, тягло, сезон, плуг, seed** (`economy.agricultural_capacity`) | 39 county capacity: annual/seasonal labour, draft, plow, seed, bottleneck; capacity в proposal и debug-таблице. | 0 / 0 |
+| `economy` | **Англия 1185** (`economy.england_slice`) | 65 регионов, 39 графств, 5 high-res, дороги, корона, церковь и миграция. | 0 / 0 |
+| `economy` | **Аудит данных Phase 0** (`economy.data_audit`) | Commodity/recipe schema audit: fields, units, orphans, cycles, price anchors; current 64/29 report. | 0 / 0 |
+| `economy` | **Базовый межотраслевой баланс** (`economy.interindustry`) | Изолированный headless-слой: 39 английских графств, 8 товаров, месячное производство из земли/урожайности, недельная торговля min-cost flow, запасы, цены и транспортные трения; без live-мутации. | 0 / 0 |
+| `economy` | **Безопасный scheduler экономики** (`economy.scheduler`) | OFF/SHADOW/ON; weekly/monthly/annual; due(), turn hook wired and real-copy smoke; seed draw; live owners only. | 0 / 0 |
+| `economy` | **Бюджет поместья E-02** (`economy.estate_budget`) | Annual estate revenue/expense ledger: demesne, rents, mill, court, household, retinue, castle, church, tax, repair, debt; arrears instead of negative cash. | 0 / 0 |
+| `economy` | **Валюты** (`economy.currencies`) | Мультивалютность, наименьшие единицы и FX-счёт. | 0 / 0 |
+| `economy` | **Внешние шоки F** (`economy.external_shocks`) | Blockade import/export/customs losses, war demand multipliers, requisition conservation, refugee food/shelter pressure. | 0 / 0 |
+| `economy` | **Внешняя торговля: customs, currency, balance** (`economy.external_model`) | Customs duty/port fee, currency conversion, trade balance, foreign route cost и audit; без live-мутации. | 0 / 0 |
+| `economy` | **Двойная запись** (`economy.ledger`) | Transfer, exchange, идемпотентность и аудит. | 0 / 0 |
+| `economy` | **Деньги, дебазмент и кредит** (`economy.money`) | Перевод денежных единиц, intrinsic loss дебазмента, simple-interest кредит, default recovery и credit audit; без live-мутации. | 0 / 0 |
+| `economy` | **Десятина и церковный склад** (`economy.institution_tithe`) | Десятина зерном из домохозяйства в institution_goods, продажа излишка в кассу. | 0 / 0 |
+| `economy` | **Институциональная арифметика: десятина, пошлина, налог, бюджет** (`economy.institutions_model`) | Tithe, toll, tax, institution budget, arrears и audit; без live-мутации. | 0 / 0 |
+| `economy` | **Исторические минеральные сайты 1185** (`economy.mineral_sites`) | 14 sites with active/future/uncertain status, evidence, county, commodity, enterprise_type; active-only production. | 0 / 0 |
+| `economy` | **Калибровочный отчёт D** (`economy.calibration`) | Grain surplus/deficit factors, meat gap, cloth balance, suggested checks; no automatic data mutation. | 0 / 0 |
+| `economy` | **Канонический каталог экономики** (`economy.catalog`) | Загрузка и валидация канонических единиц, 62 товаров, 29 рецептов, 39 графств, demography, транспорта, институтов, equipment, цен и труда. | 0 / 0 |
+| `economy` | **Канонический рецепт и планирование партии** (`economy.industry`) | Планирование рецепта по stock, facility, capacity, equipment condition, labour и капиталу; market prices, margin, wear, repair/replacement и профили оборудования; без live-мутации. | 0 / 0 |
+| `economy` | **Карточка институции** (`economy.institution_view`) | Расписание, глава, присутствие и касса по роли; быстрые действия. | 0 / 0 |
+| `economy` | **Касса институции** (`economy.institution_finance`) | Отдельный ledger-счёт, доход/расход, arrears и закрытие периода. | 0 / 0 |
+| `economy` | **Кредит** (`economy.credit`) | Кредитные счета, договоры, выдача и возврат займа. | 0 / 0 |
+| `economy` | **Материальный баланс зерна C-01** (`economy.material_balance_grain`) | 39 графств: gross/seed/tithe/food/feed/ale/loss/residual; stock and trade gaps explicit. | 0 / 0 |
+| `economy` | **Миграция схемы и rollback live** (`economy.migration`) | ensure_schema при load_state, snapshot/rollback, real-copy drill с 2 рынками и seed reserve, shadow preserved и audit. | 0 / 0 |
+| `economy` | **Мини-LP и двойственные оценки** (`economy.lp_model`) | Pure-Python simplex для max c*x s.t. A*x<=b, решение, duals и audit; benchmark-слой без live-мутации. | 0 / 0 |
+| `economy` | **Мост ledger/state** (`economy.ledger_bridge`) | Труд, рента, налог, суд, брак и торговля через ledger-журнал. | 0 / 0 |
+| `economy` | **Наблюдаемые сигналы экономики для UI** (`economy.signals`) | Food shortage, feed stress, price pressure и debt pressure signals без формул/duals; audit; UI читает household debt. | 0 / 0 |
+| `economy` | **Наследство, брак, опека и война E-04** (`economy.estate_lifecycle`) | Dowry/dower, inheritance/relief/minority, wardship income split, military service vs scutage. | 0 / 0 |
+| `economy` | **Очередь обязательств институции** (`economy.institution_obligations`) | Долги с приоритетом, частичной оплатой и пересчётом arrears. | 0 / 0 |
+| `economy` | **Пакетный тик регионов** (`economy.region_pool`) | Process pool, batch commit и конфликты версий. | 0 / 0 |
+| `economy` | **Пожертвования, школа и госпиталь** (`economy.institution_services`) | Пожертвования в кассу, плата за обучение/стипендию, платное и бесплатное лечение. | 3 / 0 |
+| `economy` | **Правила институциональной экономики** (`economy.institution_rules`) | Категории, тарифы, payroll-роли, периоды, допустимость институции и штат по role_counts поселения. | 0 / 0 |
+| `economy` | **Предприятие** (`economy.business`) | Аренда, капитал, склад, сбыт, перевозка, контракты. | 19 / 1 |
+| `economy` | **Производство и проекты** (`economy.production`) | Крафт, методы, проекты, инновации, товары. | 3 / 1 |
+| `economy` | **Регион без игрока** (`economy.region_worker`) | last_simulated_at, catch-up и детерминированный тик. | 0 / 0 |
+| `economy` | **Региональная экономика** (`economy.region`) | Когорты, урожай, налог, рынок и миграция без игрока. | 0 / 0 |
+| `economy` | **Региональные production tags 39 графств** (`economy.production_tags`) | 39 county entries, 122 tags, 117 good links; validates all county/good references. | 0 / 0 |
+| `economy` | **Региональные профили 39 графств** (`economy.county_profiles`) | 39 профилей: geography, specialization, resources, institutions, gaps, 29 market nodes и audit. | 0 / 0 |
+| `economy` | **Региональный баланс 39 графств** (`economy.regional_balance`) | Годовой баланс зерна: net − feed − 12×monthly demand; surplus/deficit, top deficits, market gaps. | 0 / 0 |
+| `economy` | **Региональный спрос B/D** (`economy.regional_demand`) | Archetype multipliers for 39 counties: grain/pasture/mixed/port demand; recomputed urban/rural totals. | 0 / 0 |
+| `economy` | **Решения лорда E-03** (`economy.estate_decisions`) | 8 decisions: rent, corvee, retinue, mill, court; budget delta, pressure, legitimacy, security. | 0 / 0 |
+| `economy` | **Рынок** (`economy.market`) | Цены, запас, торговцы, заявки, комиссии, передержка купленного товара. | 3 / 3 |
+| `economy` | **Склад институции** (`economy.institution_goods`) | Натуральный запас, резерв и запрет отрицательного склада. | 0 / 0 |
+| `economy` | **Спрос от населения и цены** (`economy.demand`) | 39 графств: когорты, urban/rural, 8 товаров, price/income elasticity, институциональный, военный и инвестиционный спрос, audit; без live-мутации. | 0 / 0 |
+| `economy` | **Стадо, корм и животноводческая продукция** (`economy.livestock`) | 39 графств: стадо от пастбищной ёмкости, feed budget из net harvest, кормовой баланс, шерсть, молоко, мясо, навоз и тягло; feed shortage масштабирует стадо. | 0 / 0 |
+| `economy` | **Структура поместья E-01** (`economy.estate_structure`) | 4 estate templates: land split, tenant classes, rents, labour dues, mill/court/church/castle/retinue; validation. | 0 / 0 |
+| `economy` | **Суд и рыночная пошлина** (`economy.institution_revenue`) | Сборы, штрафы и пошлина идут courthouse/market_hall; legacy-счета как явный адаптер. | 0 / 0 |
+| `economy` | **Сценарная калибровка D** (`economy.calibration_scenarios`) | Current/yield/demand/combined projections; residual and best scenario; no canonical mutation. | 0 / 0 |
+| `economy` | **Счета** (`economy.accounts`) | Реестр счетов, иерархия и farthing-проекция state. | 0 / 0 |
+| `economy` | **Теневая сверка** (`economy.shadow_ledger`) | Счета из текущего state без изменения поведения. | 0 / 0 |
+| `economy` | **Транспортная стоимость, capacity и потери** (`economy.transport_model`) | Distance/weight/mode season/risk/toll cost, route capacity, cheapest feasible route и cargo loss с conservation; без live-мутации. | 0 / 0 |
+| `economy` | **Урожай и семенной баланс графств** (`economy.agriculture`) | 39 графств: crop plan × урожайность × погода; gross, seed, tithe и net grain; audit без live-мутации. | 0 / 0 |
+| `economy` | **Услуги: труд, capacity и цена** (`economy.services`) | 10 стартовых услуг: labour, capacity, inputs, price, margin и apply на копии stock; без live-мутации. | 0 / 0 |
+| `economy` | **Хранение ledger** (`economy.ledger_storage`) | Append-only JSONL и снапшоты журнала. | 0 / 0 |
+| `economy` | **Ценовые коридоры и clearing заявок** (`economy.market_model`) | Price corridor, scarcity, local price, clearing, information age, quality, market depth, legal access, monopoly markup и black-market price; без live-мутации. | 0 / 0 |
+| `economy` | **Чертежи и проекты** (`economy.design`) | Замысел, проверка, проект, рабочий. | 3 / 1 |
+| `family` | **Активная семья NPC** (`family.npc`) | Брак, роды, смерть, приданое, dower, опека. | 1 / 1 |
+| `family` | **Наследство домохозяйства** (`household.estate`) | Раздел наследства родителей и опека. | 0 / 1 |
+| `family` | **Опека** (`family.wardship`) | Малолетний наследник, guardian, 16 лет. | 0 / 1 |
+| `family` | **Семья игрока** (`family.player`) | Брак, банны, роды, смерть, наследник. | 2 / 1 |
+| `family` | **Схема manor_sim** (`family.manor_schema`) | schema_version и defaults для старых сохранений. | 0 / 1 |
+| `household` | **30-дневный цикл** (`household.cycle`) | Зерно, десятины, рента, долг, еда, скот. | 3 / 1 |
+| `household` | **Земля и труд** (`household.land`) | Покупка, аренда, барщина, урожай. | 3 / 1 |
+| `household` | **Наём и занятость** (`household.employment`) | Контракт с предприятием NPC, вакансии, разговор с работодателем, подённая плата, board как харчи, дневное отношение и автопродление. | 10 / 1 |
+| `household` | **Скот** (`household.livestock`) | Покупка, продажа, корм, забой, перегон. | 3 / 1 |
+| `interface` | **UI и срезы** (`interface.ui`) | Инспектор, карточки, карта, ход, обучение. | 0 / 2 |
+| `interface` | **Действия игрока: target-picker и action fixtures** (`interface.action_fixtures`) | Действие игрока + выбор цели NPC: tool_calls без первого LLM, второй проход нарратора. Плюс direct-палитра для детерминированных действий. | 0 / 4 |
+| `interface` | **План недели** (`interface.plan`) | Блоки, шаблоны, конфликты, исполнение. | 0 / 9 |
+| `law` | **CourtEngine** (`law.court_engine`) | Единый реестр и расписание hallmote/church/county/hundred. | 0 / 1 |
+| `law` | **Бой v2: ядро, тело и действия** (`law.combat_v2`) | Детерминированное ядро v2: schema, анатомия, раны, каталог, действия, AI/реакции, несколько противников, выбор цели, независимые дистанции, бегство, вызов стражи, aftermath/legal, replay и live-адаптер. Дефолт on; shadow/off — откат. | 0 / 3 |
+| `law` | **Дела и правовая персона** (`law.arrest_cases`) | Правовой корпус, статус человека, дело инцидента и маршрутизация форума. | 1 / 3 |
+| `law` | **Держание и служба** (`law.feudal`) | Оммаж, relief, wardship, escheat, scutage, crown. | 3 / 1 |
+| `law` | **Каноническое расписание** (`law.calendar`) | next_session, 21 день, миграция last_court, 90 дней церкви. | 0 / 1 |
+| `law` | **Приговоры** (`law.justice`) | Инциденты, сословный суд, штрафы. | 0 / 1 |
+| `law` | **Суд** (`law.court`) | Живой hallmote, церковный суд, приговоры; единое ядро сессий. | 0 / 1 |
+| `law` | **Церковный суд** (`law.church`) | Нерезидентство, плюрализм, десятина. | 1 / 1 |
+| `manor` | **Headless-манор** (`manor.headless`) | Год, урожай, население, отчёты. | 0 / 1 |
+| `manor` | **Годовой учёт манора** (`manor.court`) | Annual account review: долг, escheat, наследство, потрава. | 1 / 1 |
+| `manor` | **Действия в маноре** (`manor.actions`) | Inspect, долг, рента, работа, иск, наследство, потрава. | 1 / 1 |
+| `manor` | **Земля и пастбище** (`manor.land`) | Участки, культура, качество, кормовой баланс. | 0 / 0 |
+| `manor` | **Институты манора** (`manor.institutions`) | Бюджеты манора, церкви и короны. | 0 / 1 |
+| `narrative` | **Аудит фактов** (`narrative.audit`) | Проверка утверждений и запись хода. | 0 / 1 |
+| `narrative` | **Память и хроника** (`narrative.memory`) | NPC-память, narrative_memory, журнал, хроника, аудит. | 2 / 2 |
+| `narrative` | **Ситуации** (`narrative.situations`) | Давления, триггеры, истечение, обещания. | 0 / 1 |
+| `npc` | **Автономия NPC** (`npc.autonomy`) | Расписание, задачи, перемещения, сцены; боевая AI-политика: оружие по дистанции, реакции, бегство и вызов стражи. | 2 / 1 |
+| `npc` | **Диалог** (`npc.dialogue`) | Адресный разговор, группа, свидетели, brief. | 2 / 1 |
+| `npc` | **Население и сцены** (`npc.population`) | Шаблоны, автономия, задачи, сцены, свидетели. | 2 / 1 |
+| `npc` | **Память и диалог** (`npc.mind`) | Отношения, знания, память, brief, свидетели. | 2 / 1 |
+| `player` | **Дорога и море** (`player.travel`) | Локации, расстояния, ночлег, рейсы, телега. | 3 / 1 |
+| `player` | **Инвентарь и вещи** (`player.inventory`) | Места хранения, вес, качество, телега; выбитое в бою оружие переносится на землю и подбирается без копии. | 3 / 1 |
+| `player` | **Статус и право** (`player.social`) | Роли, навыки, деньги, должности, бенефиции. | 2 / 1 |
+| `player` | **Тело и быт** (`player.body`) | Здоровье, травмы, сытость, еда, сон, риск; combat-v2 синхронизирует HP, wounded/bleeding и видимые раны. | 3 / 1 |
+| `qa` | **Ворота и QA** (`qa.gates`) | Тесты, blind browser, API runner, 1/5/10 лет. | 0 / 8 |
+| `qa` | **Слепой браузер** (`qa.blind`) | Blind browser runner и проверка HUD. | 0 / 0 |
+| `world` | **География** (`world.geo`) | Локации, графства, карта, динамические города, порты. | 2 / 1 |
+| `world` | **Карта** (`interface.map`) | Схематичная карта и геослой. | 0 / 3 |
+| `world` | **Макромир** (`world.macro`) | Погода, демография, производство, цены, технологии. | 0 / 1 |
+| `world` | **Технологии** (`world.tech`) | TFP, ВВП, диффузия технологий. | 0 / 1 |
