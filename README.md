@@ -20,7 +20,7 @@
   справа — мир, календарь и события; внизу — действие и проверяемые ходы.</sub>
 </p>
 
-**Текущая версия:** `2.99.626` · **тестов:** `4045` · **матрица:** без
+**Текущая версия:** `2.99.627` · **тестов:** `4045` · **матрица:** без
 unassigned · **механик:** `125` · **модулей:** `398` · **tools:** `178` ·
 **маршрутов:** `118`.
 
@@ -1909,4 +1909,4 @@ Headless/startup-материализация строит тот же
 | `world` | **Карта** (`interface.map`) | Схематичная карта и геослой. | 0 / 3 |
 | `world` | **Макромир** (`world.macro`) | Погода, демография, производство, цены, технологии. | 0 / 1 |
 | `world` | **Технологии** (`world.tech`) | TFP, ВВП, диффузия технологий. | 0 / 1 |
-| `world` | **Холодные поселения** (`world.cold_settlements`) | SQLite cold settlement store seeded from 38 town plans; bounded hot load and flush behind CHRONICLE_COLD_SETTLEMENTS. | 0 / 0 |
+| `world` | **Холодные поселения** (`world.cold_settlements`) | SQLite cold settlement store: 38 towns seeded; bounded hot load and flush; monthly cold tick/pending demography; revision/backups behind CHRONICLE_COLD_SETTLEMENTS. | 0 / 0 |
